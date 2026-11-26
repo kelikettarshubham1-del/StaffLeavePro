@@ -11,12 +11,14 @@ os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 
 # --- DATABASE CONFIG ---
-DB_CONFIG = {
-    "host": "localhost",
-    "user": "root",
-    "password": "root",
-    "database": "leave_system"
+
+DB_CONFIG={
+    'host':os.environ.get('DB_HOST','localhost'),
+    'user':os.environ.get('DB_USER','root'),
+    'password':os.environ.get('DB_PASSWORD',''),
+    'database':os.environ.get('DB_NAME','leave_system')
 }
+
 
 def get_db():
     conn = mysql.connector.connect(**DB_CONFIG)

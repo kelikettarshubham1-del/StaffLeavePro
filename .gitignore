@@ -1,0 +1,7 @@
+'
+uploads/
+*pycache*/
+_.pyc
+.env
+*.xlsx
+'
