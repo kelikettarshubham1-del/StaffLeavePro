@@ -1,7 +1,5 @@
-'
 Flask
 gunicorn
 openpyxl
 pandas
 mysql-connector-python
-'
