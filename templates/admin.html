@@ -1,0 +1,16 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#2563eb"><link rel="manifest" href="/manifest.json"><title>Super Admin</title><style>
+body{font-family:Arial;margin:0;background:#fafafa}
+.top{background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af,#515bd4);color:white;padding:20px}
+.top a{float:right;background:white;color:#dd2a7b;padding:8px 15px;border-radius:20px;text-decoration:none;font-weight:700}
+.card{background:white;margin:20px;padding:20px;border-radius:18px;box-shadow:0 4px 20px #ddd}
+button{background:linear-gradient(45deg,#f58529,#dd2a7b);color:white;padding:10px 18px;border:none;border-radius:10px}
+input{padding:10px;margin:5px;border:1.5px solid #dbdbdb;border-radius:10px}
+table{width:100%;border-collapse:collapse} th,td{padding:10px;border:1px solid #eee}
+</style></head><body>
+<div class="top"><h2>👑 Central Admin Panel</h2><a href="/logout">Logout</a></div>
+<div class="card"><h3>Create HOD</h3>
+<form method="POST"><input name="name" placeholder="HOD Name" required><input name="username" placeholder="Username" required><input name="password" placeholder="Password" required><button name="add_hod">Create HOD</button></form></div>
+<div class="card"><h3>All HODs</h3><table><tr><th>Name</th><th>Username</th><th>Role</th></tr>{% for h in hods %}<tr><td>{{h.name}}</td><td>{{h.username}}</td><td>{{h.role}}</td></tr>{% endfor %}</table></div>
+<div class="card"><h3>All Staff ({{staff|length}})</h3><table><tr><th>Name</th><th>Username</th><th>Subject</th></tr>{% for s in staff %}<tr><td>{{s.name}}</td><td>{{s.username}}</td><td>{{s.subject}}</td></tr>{% endfor %}</table></div>
+<div class="card"><h3>All Leaves ({{leaves|length}})</h3><table><tr><th>Staff</th><th>Date</th><th>Status</th></tr>{% for l in leaves %}<tr><td>{{l.staff_name}}</td><td>{{l.leave_date}}</td><td>{{l.status}}</td></tr>{% endfor %}</table></div>
+</body></html>

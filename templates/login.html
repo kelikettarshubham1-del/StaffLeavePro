@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#2563eb"><link rel="manifest" href="/manifest.json">
+<meta charset="UTF-8">
+<title>StaffLeavePro - Login</title>
+<link rel="manifest" href="/static/manifest.json">
+<meta name="theme-color" content="#1976D2">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+body {
+  min-height:100vh; display:flex; align-items:center; justify-content:center;
+  background: linear-gradient(45deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+  padding:20px;
+}
+.main { display:flex; gap:30px; align-items:center; max-width:900px; width:100%; flex-wrap:wrap; justify-content:center; }
+
+/* Left - Instagram style branding */
+.brand { color:white; max-width:380px; text-align:left; }
+.brand h1 { font-size:42px; line-height:1.1; }
+.brand h1 span { background:white; color:#dc2743; padding:0 10px; border-radius:10px; }
+.brand p { margin-top:15px; font-size:15px; opacity:0.95; line-height:1.6; }
+.brand .features { margin-top:20px; display:flex; flex-direction:column; gap:10px; }
+.brand .features div { background:rgba(255,255,255,0.2); backdrop-filter:blur(10px); padding:12px 15px; border-radius:15px; font-size:14px; }
+
+ /* Login Box */
+.box {
+  background:white; width:380px; padding:30px 28px; border-radius:22px;
+  box-shadow:0 20px 50px rgba(0,0,0,0.25); text-align:center;
+  animation:slideUp 0.5s ease;
+}
+@keyframes slideUp { from{opacity:0; transform:translateY(20px);} to{opacity:1; transform:translateY(0);} }
+.logo { width:70px; height:70px; margin:0 auto 10px; background:linear-gradient(45deg,#f09433,#dc2743,#bc1888); border-radius:20px; display:flex; align-items:center; justify-content:center; font-size:35px; color:white; box-shadow:0 8px 20px rgba(220,39,67,0.4); }
+.box h2 { font-size:24px; color:#222; }
+.box .subtitle { font-size:13px; color:#888; margin:5px 0 18px; }
+
+/* Role Switch - Instagram style toggle */
+.role-switch { display:flex; background:#f0f2f5; padding:5px; border-radius:50px; margin-bottom:20px; }
+.role-btn {
+  flex:1; padding:11px; border:none; border-radius:50px; cursor:pointer; font-weight:600; font-size:14px;
+  background:transparent; color:#666; transition:0.3s;
+}
+.role-btn.active-teacher { background:linear-gradient(135deg,#6a11cb,#2575fc); color:white; box-shadow:0 5px 15px rgba(37,117,252,0.4); }
+.role-btn.active-admin { background:linear-gradient(135deg,#f093fb,#f5576c); color:white; box-shadow:0 5px 15px rgba(245,87,108,0.4); }
+
+.input-group { position:relative; margin-bottom:14px; text-align:left; }
+.input-group > span:first-child { position:absolute; left:14px; top:14px; font-size:16px; }
+.input-group input {
+  width:100%; padding:14px 55px 14px 42px; border:2px solid #eee; border-radius:14px;
+  font-size:14px; outline:none; transition:0.3s; background:#fafafa;
+}
+.input-group input:focus { border-color:#dc2743; background:white; box-shadow:0 0 0 3px rgba(220,39,67,0.1); }
+
+.show-pass { position:absolute; right:12px; top:15px; cursor:pointer; font-size:13px; color:#888; font-weight:600; background:transparent; z-index:2; }
+
+.msg { color:#ff4757; font-size:13px; min-height:18px; margin-bottom:8px; font-weight:600; }
+
+.login-btn {
+  width:100%; padding:14px; border:none; border-radius:14px; color:white; font-weight:700; font-size:15px; cursor:pointer; transition:0.3s;
+}
+.login-btn.teacher { background:linear-gradient(135deg,#6a11cb,#2575fc); }
+.login-btn.admin { background:linear-gradient(135deg,#f093fb,#f5576c); }
+.login-btn:hover { transform:scale(1.02); box-shadow:0 8px 20px rgba(0,0,0,0.2); }
+
+.divider { display:flex; align-items:center; gap:10px; margin:20px 0; color:#aaa; font-size:12px; }
+.divider::before, .divider::after { content:''; flex:1; height:1px; background:#eee; }
+
+/* Bottom Two Options */
+.bottom-options { display:flex; gap:12px; }
+.opt {
+  flex:1; padding:13px 10px; border-radius:14px; cursor:pointer; border:2px solid #eee; transition:0.3s; text-align:center; background:white;
+}
+.opt small { display:block; font-size:11px; color:#888; margin-top:2px; }
+.opt b { font-size:14px; }
+.opt:hover { transform:translateY(-3px); }
+.opt.selected-teacher { border-color:#2575fc; background:#eef5ff; box-shadow:0 5px 15px rgba(37,117,252,0.15); }
+.opt.selected-admin { border-color:#f5576c; background:#fff0f2; box-shadow:0 5px 15px rgba(245,87,108,0.15); }
+
+.demo { margin-top:18px; background:#f8f9ff; padding:12px; border-radius:12px; font-size:13px; color:#555; }
+.demo b { color:#2575fc; }
+
+@media (max-width:768px){ .brand{display:none;} }
+</style>
+</head>
+<body>
+
+<div class="main">
+  <!-- Left Branding -->
+  <div class="brand">
+    <h1>Staff<br><span>Leave Pro</span></h1>
+    <p>Manage leaves, replacements & timetables in one beautiful place. No more paper work.</p>
+    <div class="features">
+      <div>📅 Smart Timetable Management</div>
+      <div>🔄 Auto Replacement Assignment</div>
+      <div>🔔 Instant Notifications</div>
+    </div>
+  </div>
+
+  <!-- Login Box -->
+  <div class="box">
+    <div class="logo">🎓</div>
+    <h2>Welcome Back</h2>
+    <p class="subtitle" id="roleText">Login as Teacher to continue</p>
+
+    <p class="msg">{% with m = get_flashed_messages() %}{% if m %}{{ m[0] }}{% else %}{{ msg }}{% endif %}{% endwith %}</p>
+
+    <!-- TOP ROLE SWITCH -->
+    <div class="role-switch">
+      <button type="button" id="btnTeacher" class="role-btn active-teacher" onclick="setRole('teacher')">👨‍🏫 Teacher</button>
+      <button type="button" id="btnAdmin" class="role-btn" onclick="setRole('admin')">👑 Admin / HOD</button>
+    </div>
+
+    <form method="POST" id="loginForm">
+      <input type="hidden" name="role" id="roleInput" value="teacher">
+      
+      <div class="input-group"><span>👤</span><input name="username" id="username" placeholder="Username" required></div>
+      <div class="input-group">
+        <span>🔒</span><input name="password" id="password" type="password" placeholder="Password" required>
+        <span class="show-pass" onclick="togglePass()">Show</span>
+      </div>
+
+      <button class="login-btn teacher" id="loginBtn" type="submit">Login as Teacher →</button>
+    </form>
+
+    <div class="divider">OR CHOOSE BELOW</div>
+
+    <!-- BOTTOM TWO OPTIONS -->
+    <div class="bottom-options">
+      <div class="opt selected-teacher" id="optTeacher" onclick="setRole('teacher')">
+        <div style="font-size:24px;">👨‍🏫</div><b>Teacher</b><small>Apply Leave & Duties</small>
+      </div>
+      <div class="opt" id="optAdmin" onclick="setRole('admin')">
+        <div style="font-size:24px;">👑</div><b>Admin / HOD</b><small>Manage All Staff</small>
+      </div>
+    </div>
+
+    <div class="demo" id="demoBox">
+      Demo Teacher: <b>teacher1 / 123</b><br>Demo Admin: <b>hod / hod123</b>
+    </div>
+  </div>
+</div>
+
+<script>
+function setRole(role){
+  document.getElementById('roleInput').value = role;
+  let btnT = document.getElementById('btnTeacher');
+  let btnA = document.getElementById('btnAdmin');
+  let optT = document.getElementById('optTeacher');
+  let optA = document.getElementById('optAdmin');
+  let loginBtn = document.getElementById('loginBtn');
+  let roleText = document.getElementById('roleText');
+
+  if(role === 'teacher'){
+    btnT.className = 'role-btn active-teacher';
+    btnA.className = 'role-btn';
+    optT.className = 'opt selected-teacher';
+    optA.className = 'opt';
+    loginBtn.className = 'login-btn teacher';
+    loginBtn.innerText = 'Login as Teacher →';
+    roleText.innerText = 'Login as Teacher to continue';
+    document.getElementById('username').placeholder = 'Teacher Username';
+  } else {
+    btnT.className = 'role-btn';
+    btnA.className = 'role-btn active-admin';
+    optT.className = 'opt';
+    optA.className = 'opt selected-admin';
+    loginBtn.className = 'login-btn admin';
+    loginBtn.innerText = 'Login as Admin / HOD →';
+    roleText.innerText = 'Login as Admin / HOD to continue';
+    document.getElementById('username').placeholder = 'Admin Username';
+  }
+}
+function togglePass(){
+  let p = document.getElementById('password');
+  p.type = p.type === 'password' ? 'text' : 'password';
+}
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/static/service-worker.js');
+}
+</script>
+</body>
+</html>

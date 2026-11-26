@@ -1,0 +1,74 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#2563eb"><link rel="manifest" href="/manifest.json"><title>HOD Dashboard</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Arial;margin:0;background:#fafafa;color:#262626}
+.top{background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af,#515bd4);padding:20px;color:white;position:sticky;top:0;z-index:10}
+.top h2{margin:0;font-size:26px}
+.top p{opacity:.9;margin:5px 0 0}
+.top a{float:right;background:white;color:#dd2a7b;padding:8px 16px;border-radius:20px;text-decoration:none;font-weight:700}
+.wrap{max-width:1000px;margin:20px auto;padding:0 15px}
+.card{background:white;padding:20px;margin:0 0 20px;border-radius:18px;box-shadow:0 4px 20px rgba(0,0,0,.08);border:1px solid #efefef}
+.card h3{margin-top:0;background:linear-gradient(45deg,#f58529,#dd2a7b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:20px}
+input,select{padding:11px;margin:5px 3px;border:1.5px solid #dbdbdb;border-radius:10px;width:calc(50% - 10px);outline:none}
+input:focus{border-color:#dd2a7b}
+button{background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af);color:white;padding:11px 18px;border:none;border-radius:10px;font-weight:700;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th,td{border:1px solid #efefef;padding:10px;text-align:left}
+th{background:#fafafa}
+.badge{padding:5px 10px;border-radius:20px;font-size:12px;background:#e0f7e9;color:#1a7f37}
+.flash{background:#d4edda;padding:12px;border-radius:10px;margin-bottom:15px}
+</style></head>
+<body>
+<div class="top"><h2>Welcome HOD 👋 {{name}}</h2><p>Manage Staff • Timetable • Leaves</p><a href="/logout">Logout</a></div>
+<div class="wrap">
+{% with messages=get_flashed_messages() %}{% if messages %}{% for msg in messages %}<div class="flash">{{msg}}</div>{% endfor %}{% endif %}{% endwith %}
+<!-- NEW SEMESTER CONTROLS - CORRECTED -->
+<div style="margin:20px 0; padding:18px; background:white; border-radius:18px; box-shadow:0 8px 25px rgba(0,0,0,0.08); border:1px solid #ffe69c;">
+  <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
+    <div style="width:38px; height:38px; background:linear-gradient(135deg,#f09433,#bc1888); border-radius:10px; display:flex; align-items:center; justify-content:center; color:white; font-size:20px;">🆕</div>
+    <div>
+      <h4 style="margin:0; font-size:16px; color:#222;">New Semester Controls</h4>
+      <small style="color:#888;">Delete old data before uploading new timetable</small>
+    </div>
+  </div>
+
+  <div style="display:flex; gap:10px; flex-wrap:wrap;">
+    <!-- Clear Only Timetable -->
+    <a href="/clear_timetable" onclick="return confirm('Delete ALL timetables for this semester? Teachers will be kept.')" 
+       style="flex:1; min-width:150px; padding:12px 14px; background:#fff8e1; border:2px solid #ffca28; color:#f57f17; border-radius:12px; text-decoration:none; font-weight:600; font-size:13px; text-align:center; transition:0.2s;">
+       🗑️ Clear Timetable Only
+    </a>
+    
+    <!-- New Semester Keep Teachers -->
+    <form method="POST" action="/new_semester" style="flex:1; min-width:150px;" onsubmit="return confirm('Start New Semester? Old timetables will be deleted, teachers will be kept.')">
+      <input type="hidden" name="action" value="timetable_only">
+      <button type="submit" style="width:100%; padding:12px 14px; background:linear-gradient(135deg,#6a11cb,#2575fc); color:white; border:none; border-radius:12px; cursor:pointer; font-weight:600; font-size:13px; box-shadow:0 5px 15px rgba(37,117,252,0.3);">
+        📅 New Sem - Keep Teachers
+      </button>
+    </form>
+    
+    <!-- Full Reset -->
+    <form method="POST" action="/new_semester" style="flex:1; min-width:180px;" onsubmit="return confirm('⚠️ FULL RESET - This will DELETE ALL old teachers, timetables, leaves and replacements. This cannot be undone! Are you sure?')">
+      <input type="hidden" name="action" value="full_reset">
+      <button type="submit" style="width:100%; padding:12px 14px; background:linear-gradient(135deg,#f093fb,#f5576c); color:white; border:none; border-radius:12px; cursor:pointer; font-weight:600; font-size:13px; box-shadow:0 5px 15px rgba(245,87,108,0.3);">
+        ⚠️ Full Reset - Delete All
+      </button>
+    </form>
+  </div>
+</div>
+<div class="card"><h3>➕ 1. Add New Staff</h3>
+<form method="POST"><input name="name" placeholder="Full Name" required><input name="username" placeholder="Username" required><input name="password" placeholder="Password" required><input name="phone" placeholder="Phone"><input name="subject" placeholder="Subject"><button name="add_staff">Add Staff ✨</button></form></div>
+
+<div class="card"><h3>📅 2. Upload Timetable Excel</h3><p style="color:#8e8e8e">Excel Columns: staff_name | day | period_time | subject_class</p>
+<form method="POST" enctype="multipart/form-data"><input type="file" name="upload" accept=".xlsx,.xls" required><button>Upload Excel 🚀</button></form></div>
+
+<div class="card"><h3>👥 3. All Staff</h3><table><tr><th>Name</th><th>Username</th><th>Subject</th><th>Phone</th></tr>{% for s in staff %}<tr><td>👤 {{s.name}}</td><td>{{s.username}}</td><td>{{s.subject}}</td><td>{{s.phone}}</td></tr>{% endfor %}</table></div>
+
+<div class="card"><h3>📝 4. Leave Requests & Replacement</h3>
+<table><tr><th>Staff</th><th>Date</th><th>Period</th><th>Reason</th><th>Replacement</th><th>Status</th><th>Action</th></tr>
+{% for l in leaves %}<tr><td>{{l.staff_name}}</td><td>{{l.leave_date}}</td><td>{{l.period}}</td><td>{{l.reason}}</td><td>{{l.replacement_name or '-'}}</td><td><span class="badge">{{l.status}}</span></td><td>
+<form method="POST" style="display:flex;gap:5px"><input type="hidden" name="leave_id" value="{{l.id}}"><select name="replacement" required><option value="">Select</option>{% for s in staff %}<option value="{{s.id}}">{{s.name}}</option>{% endfor %}</select><button name="assign">Assign</button></form></td></tr>{% endfor %}</table></div>
+
+<div class="card"><h3>🕐 5. Timetable</h3><table><tr><th>Staff</th><th>Day</th><th>Time</th><th>Subject/Class</th></tr>{% for t in timetable %}<tr><td>{{t.staff_name}}</td><td>{{t.day}}</td><td>{{t.period_time}}</td><td>{{t.subject_class}}</td></tr>{% endfor %}</table></div>
+</div></body></html>
